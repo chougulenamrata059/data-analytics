@@ -1,17 +1,45 @@
-# Welcome to Data Analytics Simplified 📊
+# Data Analytics Simplified 📊
+> **Syllabus Reference**: MSBTE Course Code **315326 (Data Analytics - Semester 5, K Scheme)**
 
-Welcome! This repository is dedicated to making data analytics easy, intuitive, and accessible for everyone.
+Welcome! This repository is an educational study resource designed to make data analytics easy, intuitive, and engaging. All notes stick strictly to the syllabus requirements, combining thorough textbook-quality explanations with real-world examples and hands-on practicals.
 
-Data is everywhere around us, from the products recommended on your favorite online store to the music playlists curated for your morning commute. Understanding how to analyze and make sense of that data does not have to be overwhelming or bogged down by complex technical jargon.
+---
 
-## What This Project Is About
+## 📚 Master Syllabus & Learning Roadmap
 
-The main goal of this repository is to break down data analytics into clear, beginner-friendly concepts paired with relatable, real-world examples. Whether you are curious about how data drives everyday decisions or looking to build a solid foundation step by step, you will find simple walkthroughs and practical guides here.
+### Unit I: Introduction to Data Analytics (CO1)
+- [x] **Module 1.1 - 1.3**: Overview, Analytics Types (Descriptive, Diagnostic, Predictive, Prescriptive, Visual), Data Life Cycle, Data Quality Dimensions, and NOIR Measurement Scales  
+  🔗 [Read Notes: 01-overview-types-and-lifecycle.md](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/01-overview-types-and-lifecycle.md)
+- [x] **Module 1.4**: Data Types (Discrete vs Continuous), Measures of Central Tendency (Mean, Median, Mode), Measures of Dispersion (Range, IQR, Variance, Standard Deviation), and the Empirical Rule  
+  🔗 [Read Notes: 02-data-types-central-tendency-dispersion.md](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/02-data-types-central-tendency-dispersion.md)
+- [x] **Module 1.5**: The Sampling Funnel, Probability vs Non-Probability Sampling Methods, Sampling Variation, Central Limit Theorem (CLT), and Confidence Intervals  
+  🔗 [Read Notes: 03-sampling-clt-confidence-intervals.md](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/03-sampling-clt-confidence-intervals.md)
+- [x] **Practical Demo**: Python script for summary statistics calculations and CLT simulation  
+  🔗 [View Code: unit1_practicals_demo.py](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/unit1_practicals_demo.py)
 
-## What to Expect
+---
 
-* **Easy Explanations**: Core concepts explained in plain language without unnecessary complexity.
-* **Real-World Examples**: Practical scenarios that show how data analytics applies to everyday life and real businesses.
-* **Step-by-Step Learning**: A structured learning path designed to build your understanding progressively over time.
+### Unit II: Statistical Analysis (CO2) *(Upcoming)*
+- [ ] Graphical Techniques, Boxplots, Skewness, and Kurtosis
+- [ ] Correlation and Simple Linear Regression
+- [ ] Data Cleaning & Missing Value Imputation Techniques
+- [ ] ANOVA, Chi-Square Test, and Hypothesis Testing
 
-Thank you for stopping by. Let's explore the world of data together!
+---
+
+### Unit III: Data Analytics with Excel (CO3) *(Upcoming)*
+- [ ] Excel Tables, Data Cleaning Functions (TRIM, UPPER, LOWER, PROPER)
+- [ ] Pivot Tables, Slicers, and Calculated Fields
+- [ ] Excel Dashboards and Trend Forecasting
+
+---
+
+### Unit IV: Data Visualization (CO4) *(Upcoming)*
+- [ ] Excel Chart Wizard, Formatting Axes, Legends, and Plot Areas
+- [ ] Non-adjacent Data Charting, Pie Chart Exploding and Customization
+
+---
+
+### Unit V: Data Visualization using Python (CO5) *(Upcoming)*
+- [ ] Matplotlib Setup, Line Plots, Bar Charts, Histograms, and Scatter Plots
+- [ ] Plot Customization, Widgets, and Exporting (PNG, PDF, SVG)
