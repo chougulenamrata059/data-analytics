@@ -1,180 +1,340 @@
-# Unit 1.5: Sampling Funnel, Central Limit Theorem & Confidence Intervals
+# Unit 1.5: The Sampling Funnel, Central Limit Theorem & Confidence Intervals
 
-In the real world, you almost never have the time, money, or energy to survey every single person in a population. Imagine trying to interview all 10 million subscribers of a streaming service just to ask if they liked a new TV show!
-
-Instead, data analysts select smart samples to infer truths about the entire population. This module breaks down the Sampling Funnel, Sampling Methods, the Central Limit Theorem (CLT), and Confidence Intervals.
-
----
-
-## 1. The Sampling Funnel & Sampling Methods
-
-The sampling funnel is the step-by-step process of narrowing down a massive population into a clean, representative group.
-
-```
-┌─────────────────────────────────────────────────────────┐
-│ 1. Target Population                                    │ Everyone you care about (e.g. 50,000 festival attendees)
-└───────────────────────────┬─────────────────────────────┘
-                            ▼
-┌─────────────────────────────────────────────────────────┐
-│ 2. Sampling Frame                                       │ Accessible list (e.g. 20,000 ticket buyer emails)
-└───────────────────────────┬─────────────────────────────┘
-                            ▼
-┌─────────────────────────────────────────────────────────┐
-│ 3. Selected Sample                                      │ Group invited to survey (e.g. 1,000 randomly chosen emails)
-└───────────────────────────┬─────────────────────────────┘
-                            ▼
-┌─────────────────────────────────────────────────────────┐
-│ 4. Responded / Analyzed Sample                          │ Final respondents who completed survey (e.g. 350 people)
-└─────────────────────────────────────────────────────────┘
-```
+> **Syllabus Reference**: MSBTE Course Code **315326 (Data Analytics - Semester 5, K Scheme)**  
+> **Target Learning Outcome (TLO 1.5)**:
+> - Apply probability and non-probability sampling techniques, interpret sampling variation, evaluate the Central Limit Theorem (CLT), and calculate Confidence Intervals for population parameters.
 
 ---
 
-### Sampling Techniques
+## 1. The Sampling Funnel & Sampling Concepts
 
-Sampling methods split into two major camps: Probability Sampling and Non-Probability Sampling.
+In data analytics, studying an entire population (a complete **Census**) is rarely feasible due to financial constraints, strict time deadlines, and operational limits. Instead, analysts inspect a representative subset called a **Sample** to make statistical inferences about the broader **Population**.
 
 ```
-                           ┌────────────────────────┐
-                           │    Sampling Methods    │
-                           └───────────┬────────────┘
+┌───────────────────────────────────────────────────────────────────────────┐
+│ 1. Target Population                                                      │
+│    • Complete group under study (e.g. 500,000 active banking users)      │
+└─────────────────────────────────────┬─────────────────────────────────────┘
+                                      ▼
+┌───────────────────────────────────────────────────────────────────────────┐
+│ 2. Sampling Frame                                                         │
+│    • Accessible register/list of population elements (e.g. 350,000 emails)│
+└─────────────────────────────────────┬─────────────────────────────────────┘
+                                      ▼
+┌───────────────────────────────────────────────────────────────────────────┐
+│ 3. Selected Sample                                                        │
+│    • Subset chosen via sampling technique (e.g. 2,000 selected IDs)      │
+└─────────────────────────────────────┬─────────────────────────────────────┘
+                                      ▼
+┌───────────────────────────────────────────────────────────────────────────┐
+│ 4. Analyzed Sample / Respondent Group                                     │
+│    • Final cleaned data points after survey responses (e.g. 650 records) │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+
+### Key Statistical Terminology
+- **Population Parameter ($\mu, \sigma, N$)**: A fixed numerical characteristic describing an entire population (e.g. Population Mean $\mu$).
+- **Sample Statistic ($\bar{x}, s, n$)**: A sample value calculated from sample data used to estimate an unknown population parameter.
+
+---
+
+## 2. Comprehensive Sampling Techniques
+
+Sampling techniques split into two primary methodologies: **Probability Sampling** and **Non-Probability Sampling**.
+
+```
+                            SAMPLING METHODOLOGIES
+                                      │
+            ┌─────────────────────────┴─────────────────────────┐
+            ▼                                                   ▼
+  Probability Sampling                                Non-Probability Sampling
+ (Random & Unbiased Selection)                       (Subjective / Non-Random Selection)
+            │                                                   │
+  ┌─────────┼─────────┬─────────┐             ┌─────────┬───────┴───┬─────────┐
+  ▼         ▼         ▼         ▼             ▼         ▼           ▼         ▼
+Simple   Systematic Stratified Cluster    Convenience Quota    Judgmental Snowball
+Random
+```
+
+---
+
+### 2.1 Probability Sampling Techniques (Fair & Unbiased)
+In probability sampling, every element in the sampling frame has a known, non-zero probability of selection, permitting formal statistical inference.
+
+#### 1. Simple Random Sampling (SRS)
+- **Mechanism**: Every member has an equal probability of selection.
+- **Variations**:
+  - *Sampling With Replacement (SWR)*: Selected item is returned to population before next draw.
+  - *Sampling Without Replacement (SWOR)*: Selected item is removed from subsequent draws.
+- **Example**: Generating random numbers using Python `np.random.choice()` or drawing lottery numbers from an urn.
+
+#### 2. Systematic Sampling
+- **Mechanism**: Selecting every $k^{\text{th}}$ element from an ordered list after starting at a random initial index $r$.
+- **Interval Calculation Formula**:
+  $$k = \left\lfloor \frac{N}{n} \right\rfloor$$
+  *Where $N$ is population size and $n$ is target sample size.*
+- **Example**: Selecting every $50^{\text{th}}$ transaction log from a web server stream.
+
+#### 3. Stratified Random Sampling
+- **Mechanism**: Dividing heterogeneous population into homogeneous non-overlapping subgroups (**Strata**) based on an attribute (e.g. Age, Income), then taking a simple random sample from *each* stratum.
+- **Proportional Allocation Formula**:
+  $$n_h = n \times \left( \frac{N_h}{N} \right)$$
+  *Where $n_h$ is sample size for stratum $h$, $N_h$ is population size of stratum $h$, and $n$ is total sample size.*
+- **Example**: Surveying a university of 10,000 students (6,000 Undergrad, 3,000 Postgrad, 1,000 PhD) by sampling exactly 60 Undergrads, 30 Postgrads, and 10 PhDs.
+
+#### 4. Cluster Sampling
+- **Mechanism**: Dividing population into naturally occurring geographic or organizational groups (**Clusters**), randomly selecting a subset of *entire clusters*, and sampling elements within chosen clusters.
+- **Single-Stage Cluster**: Surveying *all* elements in selected clusters.
+- **Two-Stage Cluster**: Randomly sampling elements *within* selected clusters.
+
+---
+
+### 2.2 Stratified vs. Cluster Sampling Comparison Matrix
+
+| Feature | Stratified Sampling | Cluster Sampling |
+| :--- | :--- | :--- |
+| **Subgroup Homogeneity** | Within-stratum is **Homogeneous** (similar). | Within-cluster is **Heterogeneous** (diverse). |
+| **Across Subgroups** | Between-strata is **Heterogeneous** (different). | Between-clusters is **Homogeneous** (similar). |
+| **Selection Unit** | Random elements selected from **ALL** strata. | Entire **SELECTED CLUSTERS** are sampled. |
+| **Primary Goal** | Maximizes precision and reduces variance. | Reduces data collection costs & logistical complexity. |
+
+---
+
+### 2.3 Non-Probability Sampling Techniques (Subjective)
+In non-probability sampling, element selection probabilities are unknown, introducing potential selection bias.
+
+- **Convenience Sampling**: Selecting easily accessible subjects (e.g. interviewing people in a company cafeteria).
+- **Quota Sampling**: Setting non-random demographic quotas (e.g. stopping 50 males and 50 females in a shopping mall).
+- **Judgmental / Purposive Sampling**: Researcher hand-picks experts based on subjective criteria (e.g. interviewing senior security architects).
+- **Snowball Sampling**: Initial participants recruit contacts (ideal for hidden or rare populations like cybersecurity whistleblowers).
+
+---
+
+## 3. Sampling Variation & Error Analysis
+
+No sample perfectly reflects its target population. The discrepancy between a sample statistic and its corresponding population parameter is called **Error**.
+
+$$\text{Total Error} = \text{Sampling Error} + \text{Non-Sampling Error}$$
+
+```
+                                  DATA ERRORS
                                        │
             ┌──────────────────────────┴──────────────────────────┐
             ▼                                                     ▼
-┌───────────────────────┐                             ┌───────────────────────┐
-│ Probability Sampling  │                             │Non-Probability Sample │
-│ (Random & Unbiased)   │                             │ (Convenience/Biased)  │
-└───────────┬───────────┘                             └───────────┬───────────┘
+     Sampling Error                                      Non-Sampling Error
+(Natural statistical variation)                    (Human, systemic & design flaws)
             │                                                     │
- ┌──────────┼──────────┬──────────┐            ┌──────────┬───────┴──┬──────────┐
- ▼          ▼          ▼          ▼            ▼          ▼          ▼          ▼
-Simple    Systematic Stratified Cluster     Convenience Judgmental  Quota    Snowball
+            ▼                                       ┌─────────────┼─────────────┐
+  Shrinks as sample size                            ▼             ▼             ▼
+   $n$ increases ($SE \propto \frac{1}{\sqrt{n}}$) Selection   Non-Response Measurement
+                                                  Bias          Bias          Bias
 ```
 
-#### A. Probability Sampling (Fair & Unbiased)
-Every person has a known, non-zero probability of being selected.
-* **Simple Random Sampling**: Pure random draw. (e.g. Drawing names out of a hat or using a Python script to pick 100 random ID numbers).
-* **Systematic Sampling**: Picking every $k$-th person from a list. (e.g. Surveying every 10th person walking through a venue entrance).
-* **Stratified Sampling**: Splitting the population into subgroups (strata) like age groups or subscription tiers, then taking random samples from each subgroup in proportion to its size.
-* **Cluster Sampling**: Dividing population into geographical clusters (e.g. city neighborhoods), picking 3 clusters at random, and surveying everyone inside those chosen clusters.
+### 3.1 Sampling Error
+- **Definition**: The inherent, unavoidable statistical deviation between a sample statistic ($\bar{x}$) and the true population parameter ($\mu$) caused by sampling randomness.
+- **Mitigation**: Can be systematically reduced by increasing sample size $n$.
 
-#### B. Non-Probability Sampling (Quick & Subjective)
-Selection relies on convenience or subjective choices.
-* **Convenience Sampling**: Surveying whoever happens to be near you. (e.g. Asking people in your immediate breakroom what their favorite movie is).
-* **Quota Sampling**: Filling predefined quotas without random picks. (e.g. Stopping 20 men and 20 women in a hallway).
-* **Snowball Sampling**: Participants invite their friends. (Great for niche communities like rare shoe collectors or indie game developers).
+### 3.2 Non-Sampling Errors (Systemic Flaws)
+Non-sampling errors occur due to human mistakes, flawed data collection instruments, or bad survey design. *Increasing sample size does NOT eliminate non-sampling error.*
+
+1. **Selection / Coverage Bias**: Sampling frame excludes key demographic groups.
+2. **Non-Response Bias**: Selected individuals refuse or fail to respond.
+3. **Measurement / Response Bias**: Poorly worded, leading, or ambiguous questions push respondents toward untruthful answers.
 
 ---
 
-## 2. Sampling Errors vs. Non-Sampling Errors
+## 4. The Central Limit Theorem (CLT)
 
-No sample matches its population 100% perfectly. That gap is called **Sampling Variation**.
+The **Central Limit Theorem (CLT)** is the foundational theorem of statistical inference.
 
-* **Sampling Error**: Natural statistical variation caused by looking at a sample instead of the whole crowd. You can easily shrink sampling error by picking a larger sample size ($n$).
-* **Non-Sampling Error**: Mistakes in survey design, biased questions, or dishonest answers. Increasing your sample size will NOT fix non-sampling error!
+### 4.1 Formal Statement of CLT
+Given a population with any arbitrary distribution (skewed, uniform, bimodal, or discrete) with population mean $\mu$ and finite population variance $\sigma^2$:
 
-> ⚠️ **Warning**: If your survey asks a loaded question ("Don't you agree our app is amazing?"), interviewing 500,000 people just gives you 500,000 biased answers.
+If independent random samples of size $n$ are repeatedly drawn from this population, then as $n \to \infty$ (practically $n \ge 30$), the **Sampling Distribution of the Sample Means** ($\bar{X}$) approaches a **Normal Distribution**:
 
----
-
-## 3. The Central Limit Theorem (CLT): The Statistical Magic Trick
-
-The Central Limit Theorem is one of the most remarkable discoveries in mathematics.
-
-### What CLT States
-
-No matter how weird, skewed, or ugly your original population distribution looks, if you take repeated random samples of size $n \ge 30$ and plot their sample means ($\bar{x}$), the distribution of those sample means will ALWAYS form a smooth **Normal (Bell-shaped) Curve**!
+$$\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)$$
 
 ```
-  Original Population (Wildly skewed distribution)
+  Original Non-Normal Population Distribution (Uniform / Skewed)
   
-       █
-       ██
-       ███           █
-  ─────████──────────███───────► (Not Normal!)
+       ██████████████████████████████
+  ─────██████████████████████████████───────► (Not Bell-Shaped!)
   
                        │
-                       │ Take 1,000 random samples of size n >= 30
-                       │ and plot each sample mean
+                       │ Draw repeated random samples of size n >= 30
+                       │ Plot distribution of sample means (X̄)
                        ▼
                        
-  Distribution of Sample Means (Always a smooth Bell Curve!)
+  Sampling Distribution of Sample Means (Always Normal!)
   
                        ▲
                       / \
                      /   \
                     /     \
                    /       \
-                  /         \
-  ───────────────┴───────────┴────────►
-                     μ_xbar = μ
+  ────────────────┴─────────┴───────────────►
+                      μ_xbar = μ
 ```
 
-### Key CLT Formulas
+---
 
-1. **Mean of Sample Means ($\mu_{\bar{x}}$)**: Exactly equals the true population mean ($\mu$).
+### 4.2 Key Properties of the Sampling Distribution
+1. **Mean of Sample Means ($\mu_{\bar{x}}$)**:
    $$\mu_{\bar{x}} = \mu$$
-
-2. **Standard Error ($SE$)**: The standard deviation of the sample means:
-   $$SE = \frac{\sigma}{\sqrt{n}}$$
-
-> 💡 **Why This Matters**: Because $\sqrt{n}$ is in the denominator, larger sample sizes automatically shrink the Standard Error! Larger samples produce sample means that cluster tightly around the real population mean.
-
----
-
-## 4. Confidence Intervals: Estimating With Style
-
-A single number estimate (like "average delivery time is 28 minutes") is called a point estimate. But point estimates can be off. A **Confidence Interval (CI)** provides a realistic target range along with a confidence level (e.g. 90%, 95%, or 99%).
-
-```
-                       Confidence Interval
-                       
-                 Lower Bound       Point Estimate       Upper Bound
-                      ├──────────────────┼──────────────────┤
-                      │◄─ Margin Error ─►│◄─ Margin Error ─►│
-```
-
-### Confidence Interval Formula
-
-$$\text{CI} = \bar{x} \pm Z \times \left( \frac{\sigma}{\sqrt{n}} \right)$$
-
-Where:
-* $\bar{x}$ = Sample Mean
-* $Z$ = Critical Z-score (95% Confidence $\rightarrow Z = 1.96$)
-* $\sigma$ or $s$ = Standard Deviation
-* $n$ = Sample Size
+2. **Standard Error of the Mean ($SE$ or $\sigma_{\bar{x}}$)**:
+   $$\text{SE} = \sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$$
+3. **Z-Score Transformation for Sample Means**:
+   $$Z = \frac{\bar{x} - \mu}{\frac{\sigma}{\sqrt{n}}}$$
 
 ---
 
-### Real-World Worked Example
+### 4.3 Step-by-Step Worked Numerical Problem: CLT Z-Score
 
-**Scenario**: A food delivery app wants to estimate average delivery time in a city. They sample $n = 100$ orders. The sample mean delivery time is $\bar{x} = 28 \text{ minutes}$, with a sample standard deviation of $s = 5 \text{ minutes}$. Calculate a **95% Confidence Interval**.
+#### Problem Statement
+A manufacturing line produces steel bolts with a mean length $\mu = 100\text{ mm}$ and standard deviation $\sigma = 10\text{ mm}$. A quality audit samples $n = 100$ bolts. What is the probability that the sample mean length $\bar{x}$ exceeds $101.5\text{ mm}$?
 
-1. **Identify Values**:
-   * $\bar{x} = 28$
-   * $s = 5$
-   * $n = 100$
-   * 95% Confidence Level $\rightarrow Z = 1.96$
+#### Solution
+1. **Verify CLT Conditions**: $n = 100 \ge 30$, so the sampling distribution of $\bar{X}$ is Normal.
+2. **Calculate Standard Error ($SE$)**:
+   $$\text{SE} = \frac{\sigma}{\sqrt{n}} = \frac{10}{\sqrt{100}} = \frac{10}{10} = 1.0\text{ mm}$$
+3. **Compute Z-Score**:
+   $$Z = \frac{\bar{x} - \mu}{\text{SE}} = \frac{101.5 - 100.0}{1.0} = \mathbf{+1.50}$$
+4. **Determine Probability using Standard Normal Table**:
+   - $P(Z < 1.50) = 0.9332$
+   - $P(\bar{x} > 101.5) = P(Z > 1.50) = 1 - 0.9332 = \mathbf{0.0668 \text{ (or } 6.68\%)}$
+5. **Conclusion**: There is a **6.68% probability** that a random sample of 100 bolts will have a mean length exceeding 101.5 mm.
+
+---
+
+## 5. Confidence Intervals (Point Estimates vs. Range Estimates)
+
+- **Point Estimate**: A single numerical sample statistic (e.g. $\bar{x} = 25.4$) used as an estimate for population mean $\mu$.
+- **Interval Estimate (Confidence Interval)**: A range of numbers bounded by a lower and upper limit, within which the true population parameter is expected to lie with a specified **Confidence Level** ($1 - \alpha$).
+
+```
+                         CONFIDENCE INTERVAL STRUCTURE
+                         
+                  Lower Limit       Sample Mean (x̄)       Upper Limit
+                       ├──────────────────┼──────────────────┤
+                       │◄─ Margin Error ─►│◄─ Margin Error ─►│
+```
+
+---
+
+### 5.1 Confidence Interval Formula (Known $\sigma$ or $n \ge 30$)
+
+$$\text{CI} = \bar{x} \pm Z_{\alpha/2} \times \left( \frac{\sigma}{\sqrt{n}} \right)$$
+
+$$\text{Margin of Error (ME)} = Z_{\alpha/2} \times \left( \frac{\sigma}{\sqrt{n}} \right)$$
+
+#### Critical Z-Values Lookup Table
+
+| Confidence Level ($1 - \alpha$) | Significance Level ($\alpha$) | Critical Value ($Z_{\alpha/2}$) |
+| :---: | :---: | :---: |
+| **90%** | 0.10 | **1.645** |
+| **95%** | 0.05 | **1.960** |
+| **99%** | 0.01 | **2.576** |
+
+---
+
+### 5.2 Step-by-Step Worked Numerical Problem: Confidence Interval
+
+#### Problem Statement
+An e-commerce company samples $n = 64$ customer delivery sessions. The sample mean delivery time is $\bar{x} = 45\text{ minutes}$ with a population standard deviation $\sigma = 8\text{ minutes}$. Calculate a **95% Confidence Interval** for the true average delivery time.
+
+#### Solution
+1. **Identify Given Variables**:
+   - $\bar{x} = 45$
+   - $\sigma = 8$
+   - $n = 64$
+   - 95% Confidence $\rightarrow Z_{0.025} = 1.96$
 
 2. **Calculate Standard Error ($SE$)**:
-   $$SE = \frac{5}{\sqrt{100}} = \frac{5}{10} = 0.5$$
+   $$\text{SE} = \frac{\sigma}{\sqrt{n}} = \frac{8}{\sqrt{64}} = \frac{8}{8} = 1.0\text{ minute}$$
 
 3. **Calculate Margin of Error ($ME$)**:
-   $$ME = Z \times SE = 1.96 \times 0.5 = 0.98 \text{ minutes}$$
+   $$\text{ME} = Z_{\alpha/2} \times \text{SE} = 1.96 \times 1.0 = \mathbf{1.96\text{ minutes}}$$
 
 4. **Calculate Bounds**:
-   $$\text{Lower Bound} = 28 - 0.98 = 27.02 \text{ minutes}$$
-   $$\text{Upper Bound} = 28 + 0.98 = 28.98 \text{ minutes}$$
+   - $\text{Lower Bound} = \bar{x} - \text{ME} = 45 - 1.96 = \mathbf{43.04\text{ minutes}}$
+   - $\text{Upper Bound} = \bar{x} + \text{ME} = 45 + 1.96 = \mathbf{46.96\text{ minutes}}$
 
-5. **Plain English Interpretation**:
-   "We are 95% confident that the true average delivery time for all city orders is between 27.02 minutes and 28.98 minutes."
+5. **Interpretation**:
+   *"We are 95% confident that the true population mean delivery time for all customers lies between 43.04 minutes and 46.96 minutes."*
+
+---
+
+## 6. Python Code: CLT Simulation & Confidence Intervals
+
+This script simulates 1,000 random samples from a heavily skewed exponential distribution to demonstrate the Central Limit Theorem visually and compute confidence intervals.
+
+```python
+import numpy as np
+import scipy.stats as stats
+
+# 1. Setup non-normal skewed population (Exponential distribution)
+np.random.seed(42)
+population = np.random.exponential(scale=10, size=100000)
+
+print(f"Population Mean (True mu): {np.mean(population):.2f}")
+print(f"Population Std Dev (True sigma): {np.std(population):.2f}")
+
+# 2. Simulate CLT: Draw 1,000 random samples of size n=50
+sample_size = 50
+num_samples = 1000
+sample_means = []
+
+for _ in range(num_samples):
+    sample = np.random.choice(population, size=sample_size, replace=False)
+    sample_means.append(np.mean(sample))
+
+sample_means = np.array(sample_means)
+
+print("\n--- CLT SIMULATION RESULTS (n=50) ---")
+print(f"Mean of Sample Means: {np.mean(sample_means):.2f} (Matches True mu)")
+print(f"Theoretical SE (sigma / sqrt(n)): {np.std(population) / np.sqrt(sample_size):.2f}")
+print(f"Simulated Empirical SE:          {np.std(sample_means):.2f}")
+
+# 3. Calculate 95% Confidence Interval for one sample
+sample_1 = np.random.choice(population, size=64, replace=False)
+x_bar = np.mean(sample_1)
+s = np.std(sample_1, ddof=1)
+n = len(sample_1)
+
+se = s / np.sqrt(n)
+z_crit = stats.norm.ppf(0.975) # 1.96 for 95% CI
+me = z_crit * se
+
+ci_lower = x_bar - me
+ci_upper = x_bar + me
+
+print(f"\n--- 95% CONFIDENCE INTERVAL (Sample n=64) ---")
+print(f"Sample Mean (x_bar): {x_bar:.2f}")
+print(f"Margin of Error:     {me:.2f}")
+print(f"95% CI Bounds:       ({ci_lower:.2f}, {ci_upper:.2f})")
+```
+
+---
+
+## 7. MSBTE Exam Practice Questions & Model Answers
+
+### Question 1 (4 Marks): Differentiate between Stratified Sampling and Cluster Sampling.
+**Model Answer**:
+1. **Subgroup Homogeneity**: Stratified sampling requires elements within each stratum to be homogeneous (similar), while Cluster sampling requires elements within each cluster to be heterogeneous (diverse).
+2. **Selection Mechanism**: In Stratified sampling, random elements are drawn from *all* strata. In Cluster sampling, entire clusters are selected at random.
+3. **Primary Objective**: Stratified sampling aims to increase precision and minimize sampling error. Cluster sampling aims to reduce cost and logistical complexity.
+
+### Question 2 (4 Marks): State the Central Limit Theorem and explain its importance.
+**Model Answer**:
+- **Statement**: The Central Limit Theorem states that for any independent population with mean $\mu$ and variance $\sigma^2$, as sample size $n$ increases ($n \ge 30$), the sampling distribution of sample means ($\bar{X}$) approaches a Normal distribution with mean $\mu$ and standard error $\frac{\sigma}{\sqrt{n}}$, regardless of the underlying population shape.
+- **Importance**: CLT enables statistical inference, hypothesis testing, and confidence interval calculations on real-world datasets without needing the population to be normally distributed.
 
 ---
 
 ## Summary Checklist
 
-- [x] **Sampling Funnel**: Target Population -> Sampling Frame -> Selected Sample -> Responded Sample.
-- [x] **Probability Sampling**: Simple Random, Systematic, Stratified, Cluster (allows statistical generalizations).
-- [x] **Central Limit Theorem**: Sample means form a bell curve for $n \ge 30$, regardless of original population shape.
-- [x] **Standard Error ($SE = \frac{\sigma}{\sqrt{n}}$)** decreases as sample size grows.
-- [x] **Confidence Interval**: $\bar{x} \pm Z \times \left(\frac{\sigma}{\sqrt{n}}\right)$ delivers a reliable target range for population estimates.
+- [x] Internalized the **Sampling Funnel**: Target Population $\rightarrow$ Sampling Frame $\rightarrow$ Selected Sample $\rightarrow$ Analyzed Sample.
+- [x] Evaluated **Probability Sampling** (SRS, Systematic, Stratified, Cluster) vs **Non-Probability Sampling** (Convenience, Quota, Judgmental, Snowball).
+- [x] Analyzed **Sampling Error** vs **Non-Sampling Error** (Selection, Non-response, Measurement bias).
+- [x] Formulated **Central Limit Theorem (CLT)** equations and computed Standard Error ($SE = \frac{\sigma}{\sqrt{n}}$).
+- [x] Calculated point estimates, margin of error, and **Confidence Intervals**: $\bar{x} \pm Z_{\alpha/2} \left(\frac{\sigma}{\sqrt{n}}\right)$.

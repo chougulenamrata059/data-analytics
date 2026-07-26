@@ -1,52 +1,62 @@
-# Unit 1.4: Data Types, Central Tendency & Dispersion
+# Unit 1.4: Data Types, Central Tendency & Measures of Dispersion
 
-When looking at a fresh dataset, your first job is to figure out two things: where the middle sits (Central Tendency) and how crazy the numbers spread out around that middle (Dispersion).
-
-This module breaks down data types, the big three averages (Mean, Median, Mode), and spread metrics (Range, IQR, Variance, Standard Deviation).
-
----
-
-## 1. Data Types: Discrete vs. Continuous
-
-Numeric data comes in two distinct flavors: counts and measurements.
-
-```
-                      ┌─────────────────────────┐
-                      │     Types of Data       │
-                      └────────────┬────────────┘
-                                   │
-          ┌────────────────────────┴────────────────────────┐
-          ▼                                                 ▼
-┌───────────────────┐                             ┌───────────────────┐
-│    Qualitative    │                             │    Quantitative   │
-│   (Categorical)   │                             │    (Numerical)    │
-└─────────┬─────────┘                             └─────────┬─────────┘
-          │                                                 │
-   ┌──────┴──────┐                                   ┌──────┴──────┐
-   ▼             ▼                                   ▼             ▼
-Nominal       Ordinal                             Discrete     Continuous
-(Car Brand,   (T-shirt                            (Counts,     (Exact Time,
-Eye Color)    Size)                               Items)       Weight)
-```
-
-### Discrete vs. Continuous Breakdown
-
-1. **Discrete Data (Whole Counts)**: Values you count in whole steps. You cannot split discrete numbers into fractional pieces without losing real-world sense.
-   * **Playful Examples**: Unread WhatsApp messages (342 messages, not 342.7 messages), concert tickets bought, number of slices of pizza eaten.
-2. **Continuous Data (Measurements)**: Values measured along a continuous scale. Continuous numbers can take any decimal precision imaginable.
-   * **Playful Examples**: Exact workout duration (45.32 minutes), coffee temperature ($68.4^\circ\text{C}$), precise runner sprint speed.
+> **Syllabus Reference**: MSBTE Course Code **315326 (Data Analytics - Semester 5, K Scheme)**  
+> **Target Learning Outcome (TLO 1.4)**:
+> - Calculate and interpret measures of central tendency (Mean, Median, Mode) and measures of dispersion (Range, IQR, Variance, Standard Deviation, CV) for both raw and grouped datasets.
 
 ---
 
-## 2. Measures of Central Tendency (Finding the Middle)
+## 1. Classification of Data Types
 
-Central tendency summarizes an entire dataset using one representative central number.
+Data analytics relies on properly classifying variables to select appropriate statistical tests, visual charts, and aggregation formulas.
 
-### 1. The Mean (Arithmetic Average)
+```
+                                  DATA TYPES
+                                      │
+            ┌─────────────────────────┴─────────────────────────┐
+            ▼                                                   ▼
+ Qualitative / Categorical                           Quantitative / Numerical
+(Non-numeric descriptions)                          (Measurable numeric values)
+            │                                                   │
+     ┌──────┴──────┐                                     ┌──────┴──────┐
+     ▼             ▼                                     ▼             ▼
+  Nominal       Ordinal                               Discrete     Continuous
+ (Labels /     (Ranked /                            (Countable    (Measurable
+ Unordered)    Ordered)                             whole numbers) continuous scale)
+```
 
-Add up all values and divide by the total number of items.
+### 1.1 Qualitative (Categorical) Data
+Data expressed as non-numeric characteristics, names, or attributes.
+- **Nominal Data**: Unordered categories. Values cannot be arranged in a meaningful rank.
+  - *Examples*: Blood Group ($A, B, AB, O$), Vehicle Brand (Tesla, Toyota, Ford), Marital Status.
+- **Ordinal Data**: Categorical values that possess a clear rank, order, or rating scale.
+  - *Examples*: Education Level (*High School, Bachelor's, Master's, PhD*), Customer Satisfaction (*Dissatisfied, Neutral, Satisfied*).
 
-#### Formulas
+### 1.2 Quantitative (Numerical) Data
+Data expressed as measurable numbers where arithmetic operations ($+, -, \times, \div$) carry true mathematical meaning.
+- **Discrete Data**: Finite or countable whole numbers resulting from counting.
+  - *Examples*: Number of defective components in a batch ($0, 1, 2, \dots$), daily website visitors, hospital bed count.
+- **Continuous Data**: Infinite possible numeric values within a given interval, resulting from precision measurement.
+  - *Examples*: Server response latency ($45.32\text{ ms}$), ambient temperature ($24.85^\circ\text{C}$), patient weight ($68.45\text{ kg}$).
+
+### 1.3 Structural Classification
+- **Structured Data**: Rigid tabular data organized into rows and columns (e.g. SQL databases, CSV files, Excel spreadsheets).
+- **Semi-Structured Data**: Flexible data containing tags, markers, or key-value pairs (e.g. JSON, XML, YAML files).
+- **Unstructured Data**: Raw, unorganized digital artifacts lacking a predefined schema (e.g. video files, audio logs, raw text PDFs, satellite imagery).
+
+---
+
+## 2. Measures of Central Tendency (Summary Averages)
+
+Measures of central tendency identify a single central numeric value that represents the center or typical value of an entire distribution.
+
+---
+
+### 2.1 The Arithmetic Mean
+
+The **Arithmetic Mean** is the sum of all observation values divided by the total number of observations.
+
+#### Formally Defined Equations
 
 * **Population Mean ($\mu$)**:
   $$\mu = \frac{\sum_{i=1}^{N} X_i}{N}$$
@@ -54,57 +64,74 @@ Add up all values and divide by the total number of items.
 * **Sample Mean ($\bar{x}$)**:
   $$\bar{x} = \frac{\sum_{i=1}^{n} x_i}{n}$$
 
-#### Playful Example
-Suppose five roommates track their weekend movie ticket spending in dollars: $[12, 14, 15, 13, 16]$.
-$$\text{Mean Spending} = \frac{12 + 14 + 15 + 13 + 16}{5} = \frac{70}{5} = \$14$$
-
-#### The Outlier Trap
-The mean is a great summary until extreme values (outliers) crash the party. 
-
-Suppose 4 regular friends hanging out at a local diner have a net worth of $\$20,000$ each. Then a tech billionaire walks into the diner with a net worth of $\$200,000,000$.
-
-* **Average Net Worth**: $\frac{20000 + 20000 + 20000 + 20000 + 200000000}{5} = \$40,016,000$
-* Suddenly, the average makes everyone look like a multi-millionaire on paper, even though 4 out of 5 people have $\$20,000$.
+* **Grouped Frequency Distribution Mean**:
+  $$\bar{x} = \frac{\sum_{i=1}^{k} f_i m_i}{\sum_{i=1}^{k} f_i}$$
+  *Where $f_i$ is class frequency and $m_i$ is class midpoint ($m_i = \frac{\text{Lower Limit} + \text{Upper Limit}}{2}$).*
 
 ---
 
-### 2. The Median (The Middle Value)
-
-The median is the exact middle value when your data is lined up from smallest to largest. It cuts the dataset in half (50% below, 50% above).
-
-#### How to Calculate
-
-1. Sort data from smallest to largest.
-2. If total count $n$ is **odd**, pick the exact middle item at position $\frac{n+1}{2}$.
-3. If total count $n$ is **even**, average the two middle items at positions $\frac{n}{2}$ and $\frac{n}{2} + 1$.
-
-#### Playful Example (Resisting Outliers)
-Let's check apartment rents in a neighborhood: $[\$1,200, \$1,250, \$1,300, \$1,350, \$12,000]$ (where $\$12,000$ is a luxury penthouse).
-
-* **Sorted Rents**: $[\$1,200, \$1,250, \mathbf{\$1,300}, \$1,350, \$12,000]$
-* **Mean Rent**: $\$3,220$ (Distorted by penthouse!)
-* **Median Rent**: $\$1,300$ (Represents typical rent accurately!)
-
-> 💡 **Rule of Thumb**: When data has wild outliers (like salaries, house prices, or web browsing time), always trust the **Median** over the Mean.
+#### Specialized Variations of the Mean
+1. **Weighted Mean**: Used when observations carry unequal relative importance or weights ($w_i$).
+   $$\bar{x}_w = \frac{\sum w_i x_i}{\sum w_i}$$
+2. **Trimmed Mean**: Calculated after removing a specified percentage (e.g. 5% or 10%) of the smallest and largest extreme values to diminish outlier impact.
+3. **Geometric Mean**: Used for compounding growth rates, financial returns, and ratios.
+   $$\text{GM} = \left(\prod_{i=1}^{n} x_i\right)^{\frac{1}{n}} = \sqrt[n]{x_1 \times x_2 \times \dots \times x_n}$$
 
 ---
 
-### 3. The Mode (Most Popular Value)
+### 2.2 The Median
 
-The mode is simply the value that pops up most frequently.
+The **Median** ($M_d$) is the exact middle observation value when raw data is sorted in ascending order. It partitions the dataset into two equal halves (50% below, 50% above).
 
-* **Unimodal**: One single top score (e.g. $[3, 5, 5, 5, 8] \rightarrow \text{Mode} = 5$).
-* **Bimodal**: Two values tied for top spot (e.g. $[2, 2, 7, 9, 9] \rightarrow \text{Modes} = 2 \text{ and } 9$).
-* **No Mode**: Every number appears only once (e.g. $[10, 20, 30, 40]$).
-
-#### Why Mode is Unique
-Mode is the only measure of central tendency that works on **Nominal** categorical data. You cannot calculate the mean or median of shoe colors, but you can definitely find the Mode ("Black").
+#### Calculation Steps for Raw (Ungrouped) Data
+1. Arrange raw dataset of $n$ observations in ascending order.
+2. **If $n$ is Odd**: 
+   $$M_d = \text{Value at position } \left(\frac{n + 1}{2}\right)$$
+3. **If $n$ is Even**: 
+   $$M_d = \frac{\text{Value at position } \left(\frac{n}{2}\right) + \text{Value at position } \left(\frac{n}{2} + 1\right)}{2}$$
 
 ---
 
-### Skewness & Central Tendency Placement
+#### Calculation Formula for Continuous Grouped Data
+$$M_d = L + \left( \frac{\frac{N}{2} - CF}{f} \right) \times h$$
 
-The way your Mean, Median, and Mode line up tells you the shape of your data:
+Where:
+- $L$ = Lower class boundary of the median class.
+- $N = \sum f_i$ = Total frequency.
+- $CF$ = Cumulative frequency of the class immediately preceding the median class.
+- $f$ = Frequency of the median class.
+- $h$ = Class width / interval size ($h = \text{Upper Limit} - \text{Lower Limit}$).
+
+---
+
+### 2.3 The Mode
+
+The **Mode** ($M_o$) is the observation value that occurs with the highest frequency in a dataset.
+
+- **Unimodal**: One dominant mode (e.g. $[4, 6, 6, 6, 9] \rightarrow M_o = 6$).
+- **Bimodal**: Two modes tied for highest frequency (e.g. $[2, 2, 5, 8, 8] \rightarrow M_o = 2 \text{ and } 8$).
+- **Multimodal**: Three or more modes.
+- **No Mode**: All values occur with equal frequency.
+
+---
+
+#### Calculation Formula for Continuous Grouped Data
+$$M_o = L + \left( \frac{f_1 - f_0}{2f_1 - f_0 - f_2} \right) \times h$$
+
+Where:
+- $L$ = Lower boundary of the modal class (class with maximum frequency).
+- $f_1$ = Frequency of the modal class.
+- $f_0$ = Frequency of the class preceding the modal class.
+- $f_2$ = Frequency of the class succeeding the modal class.
+- $h$ = Width of the modal class interval.
+
+---
+
+### 2.4 Empirical Relationship Between Mean, Median, and Mode
+
+For moderately skewed unimodal frequency distributions, Pearson's empirical formula connects all three measures:
+
+$$\text{Mode} \approx 3(\text{Median}) - 2(\text{Mean})$$
 
 ```
   Positively Skewed (Right-Skewed)        Symmetrical (Normal)         Negatively Skewed (Left-Skewed)
@@ -122,102 +149,271 @@ The way your Mean, Median, and Mode line up tells you the shape of your data:
 
 ---
 
-## 3. Measures of Dispersion (How Wild is the Spread?)
+## 3. Step-by-Step Worked Numerical Problem: Grouped Data
 
-Central tendency gives you the middle point, but dispersion reveals how scattered the data points are around that middle.
+### Problem Statement
+The following table shows the distribution of daily processing times (in seconds) for 50 API microservice calls:
 
-Two coffee shops might serve coffee at an average temperature of $65^\circ\text{C}$:
-* **Shop A**: $[64^\circ\text{C}, 65^\circ\text{C}, 65^\circ\text{C}, 66^\circ\text{C}] \rightarrow \text{Super consistent!}$
-* **Shop B**: $[40^\circ\text{C}, 50^\circ\text{C}, 80^\circ\text{C}, 90^\circ\text{C}] \rightarrow \text{One cup is ice water, the next burns your tongue!}$
+| Class Interval (Seconds) | Frequency ($f_i$) |
+| :---: | :---: |
+| 10 - 20 | 6 |
+| 20 - 30 | 12 |
+| 30 - 40 | 18 |
+| 40 - 50 | 10 |
+| 50 - 60 | 4 |
 
----
-
-### 1. Range
-
-The total span from highest to lowest number.
-
-$$\text{Range} = \text{Maximum} - \text{Minimum}$$
-
-* **Example**: If weekend gym visit times range from 20 minutes (shortest) to 120 minutes (longest), Range = $120 - 20 = 100 \text{ minutes}$.
+**Task**: Calculate the Mean, Median, and Mode for this grouped dataset.
 
 ---
 
-### 2. Interquartile Range (IQR)
+### Step 1: Construct the Frequency Calculation Table
 
-The IQR measures the spread of the middle 50% of your data, ignoring the extreme 25% on both ends.
+| Class Interval | Frequency ($f_i$) | Midpoint ($m_i$) | $f_i \times m_i$ | Cumulative Frequency ($CF$) |
+| :---: | :---: | :---: | :---: | :---: |
+| 10 - 20 | 6 | 15 | 90 | 6 |
+| 20 - 30 | 12 | 25 | 300 | 18 |
+| **30 - 40** *(Modal/Median Class)* | **18** | **35** | **630** | **36** |
+| 40 - 50 | 10 | 45 | 450 | 46 |
+| 50 - 60 | 4 | 55 | 220 | 50 |
+| **Total** | **$N = 50$** | - | **$\sum f_i m_i = 1690$** | - |
 
-* **$Q_1$ (25th Percentile)**: Median of lower half.
-* **$Q_2$ (50th Percentile)**: Overall Median.
-* **$Q_3$ (75th Percentile)**: Median of upper half.
+---
 
-$$\text{IQR} = Q_3 - Q_1$$
+### Step 2: Calculate the Mean ($\bar{x}$)
+$$\bar{x} = \frac{\sum f_i m_i}{N} = \frac{1690}{50} = \mathbf{33.80\text{ seconds}}$$
+
+---
+
+### Step 3: Calculate the Median ($M_d$)
+1. Identify Median Class Position: $\frac{N}{2} = \frac{50}{2} = 25$.
+2. Looking at $CF$, $25$ falls within the **30 - 40** class interval ($CF = 36$).
+3. Identify Variables: $L = 30$, $CF = 18$, $f = 18$, $h = 10$.
+4. Compute:
+   $$M_d = 30 + \left(\frac{25 - 18}{18}\right) \times 10 = 30 + \left(\frac{7}{18}\right) \times 10 = 30 + 3.89 = \mathbf{33.89\text{ seconds}}$$
+
+---
+
+### Step 4: Calculate the Mode ($M_o$)
+1. Identify Modal Class: Maximum frequency $f_1 = 18$ occurs in class **30 - 40**.
+2. Identify Variables: $L = 30$, $f_1 = 18$, $f_0 = 12$, $f_2 = 10$, $h = 10$.
+3. Compute:
+   $$M_o = 30 + \left( \frac{18 - 12}{2(18) - 12 - 10} \right) \times 10 = 30 + \left( \frac{6}{36 - 22} \right) \times 10 = 30 + \left(\frac{6}{14}\right) \times 10 = 30 + 4.29 = \mathbf{34.29\text{ seconds}}$$
+
+---
+
+## 4. Measures of Dispersion (Spread Metrics)
+
+While central tendency locates the middle, **Measures of Dispersion** measure the extent to which individual observations vary or spread out around that center.
+
+---
+
+### 4.1 Range & Coefficient of Range
+
+#### 1. Absolute Range
+The difference between the maximum and minimum observation values in a dataset.
+
+$$\text{Range} = X_{\text{max}} - X_{\text{min}}$$
+
+#### 2. Coefficient of Range (Relative Range)
+$$\text{Coefficient of Range} = \frac{X_{\text{max}} - X_{\text{min}}}{X_{\text{max}} + X_{\text{min}}}$$
+
+---
+
+### 4.2 Interquartile Range (IQR) & Quartile Deviation
+
+Quartiles partition an ascending dataset into 4 equal quarters (25% each):
+- **$Q_1$ (First Quartile / 25th Percentile)**: Cuts off bottom 25% of data.
+- **$Q_2$ (Second Quartile / 50th Percentile)**: The Median.
+- **$Q_3$ (Third Quartile / 75th Percentile)**: Cuts off top 25% of data.
 
 ```
-  Boxplot Visualization:
+  Boxplot & Quartile Structure:
   
-  Min           Q1          Q2 (Median)        Q3          Max
-   ├─────────────┼───────────────┼──────────────┼───────────┤
-                 │◄─────────── IQR ────────────►│
-                 │      Middle 50% of Data     │
+  Xmin          Q1 (25%)       Q2 (50% / Median)   Q3 (75%)       Xmax
+   ├─────────────┼─────────────────────┼─────────────┼──────────────┤
+                 │◄───────────── IQR ───────────────►│
 ```
 
-#### Spotting Outliers ($1.5 \times \text{IQR}$ Rule)
-A number $X$ is officially flagged as an **Outlier** if it strays beyond these fences:
-* **Lower Fence**: $Q_1 - (1.5 \times \text{IQR})$
-* **Upper Fence**: $Q_3 + (1.5 \times \text{IQR})$
+#### Formulations
+- **Interquartile Range (IQR)**:
+  $$\text{IQR} = Q_3 - Q_1$$
+
+- **Quartile Deviation (Semi-IQR)**:
+  $$\text{QD} = \frac{Q_3 - Q_1}{2}$$
+
+#### Outlier Detection Fences ($1.5 \times \text{IQR}$ Rule)
+An observation point $x$ is flagged as an **Outlier** if:
+$$x < Q_1 - (1.5 \times \text{IQR}) \quad \text{or} \quad x > Q_3 + (1.5 \times \text{IQR})$$
 
 ---
 
-### 3. Variance
+### 4.3 Variance & Standard Deviation
 
-Variance calculates the average squared distance of each data point from the mean.
+Variance measures the arithmetic mean of squared deviations from the mean.
 
-#### Formulas
+#### Formally Defined Equations
 
-* **Population Variance ($\sigma^2$)**:
-  $$\sigma^2 = \frac{\sum (X_i - \mu)^2}{N}$$
+| Type | Variance | Standard Deviation |
+| :--- | :--- | :--- |
+| **Population** | $\sigma^2 = \frac{\sum_{i=1}^{N} (X_i - \mu)^2}{N}$ | $\sigma = \sqrt{\frac{\sum_{i=1}^{N} (X_i - \mu)^2}{N}}$ |
+| **Sample** *(Unbiased)* | $s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}$ | $s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}$ |
 
-* **Sample Variance ($s^2$)**:
-  $$s^2 = \frac{\sum (x_i - \bar{x})^2}{n - 1}$$
-
-> 🧠 **Why $n - 1$?**: Dividing sample variance by $n - 1$ (Bessel's Correction) compensates for small sample randomness, giving an unbiased estimate of population variance.
-
----
-
-### 4. Standard Deviation (The Gold Standard of Spread)
-
-Standard deviation ($\sigma$ or $s$) is the square root of variance. It puts spread back into original measurement units (dollars, minutes, kilograms), making it intuitive.
-
-$$s = \sqrt{s^2}$$
-
-#### The Empirical Rule (68 - 95 - 99.7 Rule)
-For Bell-shaped (Normal) data distributions:
-
-```
-                              μ (Mean)
-                                │
-                      ┌─────────┴─────────┐
-             ┌────────┴────────┐┌─────────┴────────┐
-         -1σ │     34.1%       ││      34.1%       │ +1σ
-             └─────────────────┘└──────────────────┘
-            ◄────────────── 68.2% ──────────────►
-         -2σ ◄───────────────── 95.4% ─────────────────► +2σ
-      -3σ ◄──────────────────── 99.7% ────────────────────► +3σ
-```
-
-* **68.2%** of data falls within $\pm 1$ Standard Deviation ($\mu \pm 1\sigma$).
-* **95.4%** of data falls within $\pm 2$ Standard Deviations ($\mu \pm 2\sigma$).
-* **99.7%** of data falls within $\pm 3$ Standard Deviations ($\mu \pm 3\sigma$).
+> 📌 **Bessel's Correction ($n-1$)**: Dividing sample variance by $n-1$ instead of $n$ corrects sampling bias because a sample mean $\bar{x}$ tends to be slightly closer to sample data points than the true population mean $\mu$.
 
 ---
 
-## Quick Reference Summary
+### 4.4 Coefficient of Variation (CV)
 
-| Measure | Metric Type | Best Used When... | Outlier Sensitive? |
-| :--- | :--- | :--- | :--- |
-| **Mean** | Central Tendency | Data is symmetric with no wild spikes | **Yes** |
-| **Median** | Central Tendency | Data is skewed or has big outliers | **No** (Robust) |
-| **Mode** | Central Tendency | Working with categorical/nominal labels | **No** |
-| **Range** | Dispersion | Needing a quick snapshot of full spread | **Yes** |
-| **IQR** | Dispersion | Analyzing middle 50% and catching outliers | **No** (Robust) |
-| **Std Dev** | Dispersion | Measuring standard spread in normal data | **Yes** |
+The **Coefficient of Variation** expresses the standard deviation as a percentage of the mean. It is unitless, enabling direct relative consistency comparison between two separate datasets with different measurement units.
+
+$$\text{CV} = \left( \frac{s}{\bar{x}} \right) \times 100\%$$
+
+- **Lower CV ($\%$):** Indicates higher consistency, lower relative risk, and lower relative variability.
+- **Higher CV ($\%$):** Indicates higher volatility and greater relative dispersion.
+
+---
+
+### 4.5 The Empirical Rule (68 - 95 - 99.7 Rule)
+
+For a bell-shaped Normal distribution $N(\mu, \sigma^2)$:
+
+```
+                                μ (Mean)
+                                  │
+                        ┌─────────┴─────────┐
+               ┌────────┴────────┐┌─────────┴────────┐
+           -1σ │     34.13%      ││     34.13%      │ +1σ
+               └─────────────────┘└──────────────────┘
+              ◄────────────── 68.26% ──────────────►
+           -2σ ◄───────────────── 95.44% ─────────────────► +2σ
+        -3σ ◄──────────────────── 99.74% ────────────────────► +3σ
+```
+
+- **$\mu \pm 1\sigma$**: Contains approximately **68.26%** of all observations.
+- **$\mu \pm 2\sigma$**: Contains approximately **95.44%** of all observations.
+- **$\mu \pm 3\sigma$**: Contains approximately **99.74%** of all observations.
+
+---
+
+## 5. Step-by-Step Worked Numerical Problem: Sample Spread Metrics
+
+### Problem Statement
+A quality assurance test measures the battery life (in hours) of 6 randomly sampled laptops:  
+$$\text{Data } x = [10, 12, 14, 15, 17, 18]$$
+
+**Task**: Calculate the Sample Mean ($\bar{x}$), Sample Variance ($s^2$), Sample Standard Deviation ($s$), and Coefficient of Variation ($\text{CV}$).
+
+---
+
+### Step 1: Calculate Sample Mean ($\bar{x}$)
+$$n = 6$$
+$$\bar{x} = \frac{10 + 12 + 14 + 15 + 17 + 18}{6} = \frac{86}{6} = \mathbf{14.33\text{ hours}}$$
+
+---
+
+### Step 2: Construct the Deviations Table
+
+| $i$ | $x_i$ | Deviation $(x_i - \bar{x})$ | Squared Deviation $(x_i - \bar{x})^2$ |
+| :---: | :---: | :---: | :---: |
+| 1 | 10 | $10 - 14.33 = -4.33$ | 18.75 |
+| 2 | 12 | $12 - 14.33 = -2.33$ | 5.43 |
+| 3 | 14 | $14 - 14.33 = -0.33$ | 0.11 |
+| 4 | 15 | $15 - 14.33 = +0.67$ | 0.45 |
+| 5 | 17 | $17 - 14.33 = +2.67$ | 7.13 |
+| 6 | 18 | $18 - 14.33 = +3.67$ | 13.47 |
+| **Sum** | **$\sum x_i = 86$** | **$\sum (x_i - \bar{x}) = 0.00$** | **$\sum (x_i - \bar{x})^2 = 45.34$** |
+
+---
+
+### Step 3: Compute Sample Variance ($s^2$)
+$$s^2 = \frac{\sum (x_i - \bar{x})^2}{n - 1} = \frac{45.34}{6 - 1} = \frac{45.34}{5} = \mathbf{9.07\text{ hours}^2}$$
+
+---
+
+### Step 4: Compute Sample Standard Deviation ($s$)
+$$s = \sqrt{s^2} = \sqrt{9.07} = \mathbf{3.01\text{ hours}}$$
+
+---
+
+### Step 5: Compute Coefficient of Variation ($\text{CV}$)
+$$\text{CV} = \left(\frac{s}{\bar{x}}\right) \times 100\% = \left(\frac{3.01}{14.33}\right) \times 100\% = \mathbf{21.00\%}$$
+
+---
+
+## 6. Python Code Implementation
+
+This Python script performs descriptive statistical analysis using NumPy, SciPy, and Pandas.
+
+```python
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+# Sample raw data array
+data = np.array([10, 12, 14, 15, 17, 18, 45]) # Note 45 is an extreme outlier
+
+# 1. Central Tendency
+mean_val = np.mean(data)
+median_val = np.median(data)
+mode_val = stats.mode(data, keepdims=True).mode[0]
+
+print("--- CENTRAL TENDENCY ---")
+print(f"Mean:   {mean_val:.2f}")
+print(f"Median: {median_val:.2f}")
+print(f"Mode:   {mode_val:.2f}")
+
+# 2. Measures of Dispersion
+range_val = np.ptp(data) # Peak-to-peak (Max - Min)
+q1, q3 = np.percentile(data, [25, 75])
+iqr_val = q3 - q1
+sample_var = np.var(data, ddof=1) # ddof=1 applies Bessel's correction (n-1)
+sample_std = np.std(data, ddof=1)
+cv_val = (sample_std / mean_val) * 100
+
+print("\n--- MEASURES OF DISPERSION ---")
+print(f"Range:              {range_val:.2f}")
+print(f"IQR (Q3 - Q1):      {iqr_val:.2f}")
+print(f"Sample Variance:    {sample_var:.2f}")
+print(f"Sample Std Dev:     {sample_std:.2f}")
+print(f"Coeff of Variation: {cv_val:.2f}%")
+
+# 3. Outlier Fences
+lower_fence = q1 - (1.5 * iqr_val)
+upper_fence = q3 + (1.5 * iqr_val)
+outliers = data[(data < lower_fence) | (data > upper_fence)]
+print(f"\nOutliers Detected:  {outliers}")
+```
+
+---
+
+## 7. MSBTE Exam Practice Questions & Model Answers
+
+### Question 1 (6 Marks): Calculate Mean, Median, and Standard Deviation for raw sample: $[5, 8, 11, 12, 14]$.
+**Model Answer**:
+1. **Sample Count**: $n = 5$.
+2. **Mean**: $\bar{x} = \frac{5 + 8 + 11 + 12 + 14}{5} = \frac{50}{5} = \mathbf{10.0}$.
+3. **Median**: Ascending data is already sorted. $n=5$ (odd).  
+   Position $\frac{5+1}{2} = 3^{\text{rd}}$ item $\rightarrow \mathbf{11.0}$.
+4. **Deviations Squared**:
+   - $(5 - 10)^2 = 25$
+   - $(8 - 10)^2 = 4$
+   - $(11 - 10)^2 = 1$
+   - $(12 - 10)^2 = 4$
+   - $(14 - 10)^2 = 16$  
+   - Sum $\sum (x_i - \bar{x})^2 = 25 + 4 + 1 + 4 + 16 = \mathbf{50}$.
+5. **Sample Variance**: $s^2 = \frac{50}{5 - 1} = \frac{50}{4} = \mathbf{12.5}$.
+6. **Standard Deviation**: $s = \sqrt{12.5} = \mathbf{3.54}$.
+
+### Question 2 (4 Marks): Why is Median preferred over Mean for skewed income data?
+**Model Answer**:
+The Mean sums all values and divides by count, making it extremely sensitive to extreme high outliers (e.g. billionaire salaries). Extreme values pull the mean far to the right, presenting an unnaturally high average income. The Median represents the middle 50th percentile rank and is robust against extreme values, accurately reflecting typical household earnings.
+
+---
+
+## Summary Checklist
+
+- [x] Classified variables into Qualitative (Nominal, Ordinal) and Quantitative (Discrete, Continuous).
+- [x] Calculated Mean, Median, and Mode for raw and grouped frequency distributions.
+- [x] Internalized empirical formula: $\text{Mode} \approx 3(\text{Median}) - 2(\text{Mean})$.
+- [x] Mastered IQR, Outlier fences ($1.5 \times \text{IQR}$), Variance ($s^2$), and Standard Deviation ($s$).
+- [x] Computed Coefficient of Variation ($\text{CV}$) for comparing relative consistency.

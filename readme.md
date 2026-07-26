@@ -1,20 +1,20 @@
 # Data Analytics Simplified 📊
 > **Syllabus Reference**: MSBTE Course Code **315326 (Data Analytics - Semester 5, K Scheme)**
 
-Welcome! This repository is an educational study resource designed to make data analytics easy, intuitive, and engaging. All notes stick strictly to the syllabus requirements, combining thorough textbook-quality explanations with real-world examples and hands-on practicals.
+Welcome! This repository is an exhaustive educational study resource designed to make data analytics easy, intuitive, and exam-ready. All notes strictly align with the MSBTE syllabus requirements, combining textbook-quality theoretical explanations, LaTeX mathematical formulas, step-by-step solved numericals, Python code walkthroughs, and university exam practice questions.
 
 ---
 
 ## 📚 Master Syllabus & Learning Roadmap
 
-### Unit I: Introduction to Data Analytics (CO1)
-- [x] **Module 1.1 - 1.3**: Overview, Analytics Types (Descriptive, Diagnostic, Predictive, Prescriptive, Visual), Data Life Cycle, Data Quality Dimensions, and NOIR Measurement Scales  
+### Unit I: Introduction to Data Analytics (CO1 - 16 Marks Weightage)
+- [x] **Module 1.1 - 1.3**: Overview, DIKW Pyramid, Analytics Types (Descriptive, Diagnostic, Predictive, Prescriptive, Visual), 7-Stage Data Life Cycle, Data Quality Dimensions (Accuracy, Completeness, Consistency, Timeliness, Validity), and NOIR Measurement Scales  
   🔗 [Read Notes: 01-overview-types-and-lifecycle.md](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/01-overview-types-and-lifecycle.md)
-- [x] **Module 1.4**: Data Types (Discrete vs Continuous), Measures of Central Tendency (Mean, Median, Mode), Measures of Dispersion (Range, IQR, Variance, Standard Deviation), and the Empirical Rule  
+- [x] **Module 1.4**: Data Types (Qualitative vs Quantitative, Discrete vs Continuous), Central Tendency (Mean, Median, Mode for Raw & Grouped Frequency Distributions), Empirical Relationship ($\text{Mode} \approx 3\text{Median} - 2\text{Mean}$), Dispersion (Range, IQR, Variance, Standard Deviation, Bessel's Correction), Coefficient of Variation ($\text{CV}$), and the 68-95-99.7 Empirical Rule  
   🔗 [Read Notes: 02-data-types-central-tendency-dispersion.md](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/02-data-types-central-tendency-dispersion.md)
-- [x] **Module 1.5**: The Sampling Funnel, Probability vs Non-Probability Sampling Methods, Sampling Variation, Central Limit Theorem (CLT), and Confidence Intervals  
+- [x] **Module 1.5**: The Sampling Funnel (Population to Responded Sample), Probability Sampling (SRS, Systematic, Stratified, Cluster) vs Non-Probability Sampling (Convenience, Quota, Judgmental, Snowball), Sampling Errors vs Non-Sampling Errors, Central Limit Theorem (CLT), Z-Scores, and Confidence Intervals  
   🔗 [Read Notes: 03-sampling-clt-confidence-intervals.md](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/03-sampling-clt-confidence-intervals.md)
-- [x] **Practical Demo**: Python script for summary statistics calculations and CLT simulation  
+- [x] **Practical Demo**: Python script for summary statistics calculations, data quality audits, and CLT simulations  
   🔗 [View Code: unit1_practicals_demo.py](file:///c:/Users/soura/Repositories/data-analytics/01-introduction-to-data-analytics/unit1_practicals_demo.py)
 
 ---
